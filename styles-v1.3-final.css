@@ -1,0 +1,54 @@
+/* v1.3 — roomy controls, stable title toggle and precisely centered icons */
+.appbar{gap:10px;padding-left:12px;padding-right:12px}
+.brand{flex:0 0 auto}
+.trip-switch{
+  min-width:0;height:42px;display:flex;align-items:center;gap:8px;
+  padding:0 12px;margin:0;overflow:hidden;line-height:1.2
+}
+#tripSwitchName{
+  flex:1 1 auto;min-width:0;display:block;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap
+}
+.trip-switch .chevron{
+  float:none;flex:0 0 16px;width:16px;margin:0;text-align:center;
+  display:flex;align-items:center;justify-content:center;line-height:1
+}
+.icon-button{width:42px;height:42px;min-width:42px}
+.camera{width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center}
+.camera svg{display:block;width:21px;height:21px;flex:none}
+.page-tabs{gap:9px;padding:10px 14px}
+.page-tabs button{min-height:42px;padding:0 18px;line-height:1.2}
+.text-button{min-height:34px;padding:0 12px;line-height:1.2}
+.day-chip{min-height:64px;padding:8px 10px}
+.card-actions{gap:8px;margin-top:11px}
+.card-actions button{min-height:36px;padding:0 12px;line-height:1.2}
+.add-day-button{min-height:46px;padding:0 16px}
+.bottom-bar{gap:10px;padding-top:11px;padding-left:14px;padding-right:14px}
+.bottom-bar button{height:52px;min-height:52px;line-height:1.2}
+.settings-button{width:54px;min-width:54px}
+.outline-button{min-height:42px;padding:0 14px;line-height:1.2}
+.category-option{min-height:40px;padding:0 12px;line-height:1.2}
+.quick-option{min-height:34px;padding:0 11px;line-height:1.2}
+.transport-picker button{height:48px;padding:0 12px}
+.alarm-input button{min-height:42px;padding:0 11px;line-height:1.2}
+.sheet-actions{gap:10px;margin-top:11px}
+.sheet-actions button{min-height:48px;padding:0 17px;line-height:1.2}
+.setting-actions{gap:9px;margin-top:11px}
+.setting-actions button{min-height:40px;padding:0 13px;line-height:1.2}
+.document-open{min-height:36px;padding:0 11px;line-height:1.2}
+.trip-row{gap:9px;padding:10px 11px}
+.trip-row-main{min-height:44px;padding:4px 2px;display:flex;flex-direction:column;justify-content:center}
+.trip-edit,.trip-delete{
+  flex:0 0 42px;width:42px;height:42px;padding:0;border:0;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;line-height:1;background:#f1f4f7
+}
+.trip-delete{color:#c54c41;background:#fff0ed;font-size:17px}
+.trip-delete.armed{width:auto;flex-basis:auto;padding:0 11px;color:#fff;background:#c54c41;font-size:11px;font-weight:850}
+.flight-tag{padding-left:11px;padding-right:11px}
+.maps-btn,.mini-btn{min-height:36px;padding-left:12px;padding-right:12px}
+@media(max-width:380px){
+  .appbar{gap:8px;padding-left:10px;padding-right:10px}
+  .brand{font-size:16px}.brand-mark{width:26px;height:26px}
+  .trip-switch{padding-left:10px;padding-right:10px}
+  .card-actions{gap:7px}.card-actions button{padding-left:10px;padding-right:10px}
+}

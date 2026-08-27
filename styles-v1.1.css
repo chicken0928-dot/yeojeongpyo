@@ -1,0 +1,29 @@
+/* v1.1 — transport selector, visible deletion and icon alignment */
+.icon-button,.camera,.settings-button,.text-button,.card-actions button,.outline-button,
+.category-option,.quick-option,.document-open,.add-day-button,.bottom-bar button{
+  display:inline-flex;align-items:center;justify-content:center;line-height:1;padding-top:0;padding-bottom:0
+}
+.icon-button{padding:0;font-family:Arial,sans-serif;font-weight:500}
+.camera{padding:0;line-height:1;font-size:16px}
+.settings-button{padding:0;font-family:Arial,sans-serif;font-size:21px;line-height:1}
+.brand-mark{line-height:1}.countdown>span:first-child{display:inline-flex;align-items:center;line-height:1}
+.section-heading i{flex:none}.text-button{min-height:30px;padding-left:10px;padding-right:10px}
+.category-icon,.document-icon{line-height:1;padding:0;overflow:hidden}
+.category-icon{font-size:18px}.document-icon{font-size:17px}
+.flight-path{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.flight-path .transport-symbol{height:25px;display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1}
+.flight-path:after{width:52px;margin-top:0}
+.card-actions button{min-height:30px;padding-left:9px;padding-right:9px;gap:4px}
+.delete-action{color:#c54c41;background:#fff0ed;border:1px solid #f3d0c9!important}
+.delete-action.armed{color:#fff;background:#c54c41;border-color:#c54c41!important}
+.transport-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.transport-picker button{height:44px;border:1.5px solid var(--line);border-radius:11px;background:#fbfcfd;color:var(--muted);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px;line-height:1}
+.transport-picker button.selected{border-color:var(--navy);background:var(--blue-soft);color:var(--navy);box-shadow:0 2px 7px rgba(23,63,103,.09)}
+.flight-tag{display:inline-flex;align-items:center;gap:4px;line-height:1;min-height:23px}
+.map-pin,.traveler-marker{display:flex;align-items:center;justify-content:center;line-height:1}
+.map-pin span{display:flex;align-items:center;justify-content:center;line-height:1}
+.hero-art.custom>*{display:none}
+@media(max-width:380px){
+  .card-actions{gap:5px}.card-actions button{font-size:10.5px;padding-left:7px;padding-right:7px}
+  .transport-picker button{font-size:12px}.airport-code{font-size:19px}
+}

@@ -1,0 +1,97 @@
+.budget-entry-preview-v115 {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  margin-bottom: 0;
+}
+
+.budget-edit-toggle-v115 {
+  min-width: 48px;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid #bfd0dd;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.budget-edit-toggle-v115:disabled {
+  opacity: .42;
+}
+
+.budget-entry-fields-v115 {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #edf0f2;
+}
+
+.budget-edit-done-v115 {
+  grid-column: 1 / -1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.attachment-edit-v115 {
+  align-items: center;
+  padding: 10px;
+  background: #f7f9fb;
+}
+
+.attachment-edit-v115 .attachment-edit-icon-v115 {
+  flex: 0 0 auto;
+  overflow: visible;
+  font-size: 18px;
+}
+
+.attachment-edit-v115 label {
+  min-width: 0;
+  flex: 1;
+}
+
+.attachment-edit-v115 label span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 850;
+}
+
+.attachment-edit-v115 input {
+  width: 100%;
+  min-height: 43px;
+  padding: 0 11px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  outline: none;
+}
+
+.attachment-edit-v115 input:focus {
+  border-color: #5790ba;
+}
+
+.attachment-edit-v115 > button {
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 9px;
+  background: var(--coral-soft);
+  font-size: 16px;
+}
+
+@media (max-width: 380px) {
+  .budget-entry-preview-v115 {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .budget-edit-toggle-v115 {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}

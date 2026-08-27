@@ -1,0 +1,82 @@
+.business-export-block {
+  margin: 5px 0 20px;
+  padding: 18px 17px !important;
+  border: 1px solid rgba(112, 87, 43, .2) !important;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #fbf8f0, #f2ead9);
+}
+
+.business-export-block .setting-actions {
+  margin-top: 16px;
+}
+
+.business-export-block .setting-actions button {
+  min-height: 44px;
+  padding: 0 15px;
+}
+
+#businessTripSummary {
+  margin: 4px 0 20px;
+  padding: 18px 17px;
+  border-radius: 16px;
+}
+
+#businessTripSheet .field {
+  margin-bottom: 15px;
+}
+
+#businessTripSheet .sheet-actions {
+  margin-top: 18px;
+}
+
+.template-select-field {
+  padding: 14px 15px;
+  border: 1px solid rgba(31, 69, 102, .13);
+  border-radius: 14px;
+  background: #f4f7fa;
+}
+
+.template-select-field select {
+  background: #fff !important;
+}
+
+.budget-detail-box {
+  margin: 2px 0 15px;
+  padding: 16px 14px 3px;
+  border: 1px solid rgba(205, 151, 43, .2);
+  border-radius: 15px;
+  background: #fffaf0;
+}
+
+.budget-detail-title {
+  margin-bottom: 12px;
+  color: #5f481e;
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.budget-detail-title small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.budget-detail-row .field:first-child {
+  flex: .78;
+}
+
+.budget-detail-row .field:last-child {
+  flex: 1.22;
+}
+
+.budget-badge {
+  line-height: 1.35;
+}
+
+@media (max-width: 360px) {
+  .budget-detail-row {
+    display: block;
+  }
+}

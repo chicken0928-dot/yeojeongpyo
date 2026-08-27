@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="일정, 교통편, 예산, 예약 서류를 날짜별로 정리하는 여정표 웹 버전입니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="여정표 | 여행 일정과 서류를 한곳에">
+  <meta property="og:description" content="일정, 교통편, 예산, 예약 서류를 한곳에서 정리하세요.">
+  <meta property="og:image" content="__SITE_ORIGIN__/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="여정표 | 여행 일정과 서류를 한곳에">
+  <meta name="twitter:description" content="일정, 교통편, 예산, 예약 서류를 한곳에서 정리하세요.">
+  <meta name="twitter:image" content="__SITE_ORIGIN__/og.png">
+  <base href="/yeojeongpyo/">
+  <title>여정표</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-v1.1.css">
+  <link rel="stylesheet" href="styles-v1.3-final.css">
+  <link rel="stylesheet" href="styles-v1.3-extra.css">
+  <link rel="stylesheet" href="styles-v1.4.css">
+  <link rel="stylesheet" href="styles-v1.5.css">
+  <link rel="stylesheet" href="styles-v1.6.css">
+  <link rel="stylesheet" href="styles-v1.7.css">
+  <link rel="stylesheet" href="styles-v1.8.css">
+  <link rel="stylesheet" href="styles-v1.13.css">
+  <link rel="stylesheet" href="styles-v1.15.css">
+  <link rel="stylesheet" href="styles-v1.16.css">
+</head>
+<body>
+  <main class="app-shell">
+    <nav class="appbar">
+      <button class="brand" type="button" onclick="openGuide()" aria-label="앱 소개"><span class="brand-mark">여</span><span>여정표</span></button>
+      <button class="trip-switch" type="button" onclick="openTripList()"><span id="tripSwitchName">나의 여행</span><span class="chevron">⌄</span></button>
+      <button class="icon-button primary" type="button" onclick="openTripEditor()" aria-label="새 여행">＋</button>
+    </nav>
+
+    <header class="hero" id="hero">
+      <div class="hero-art" id="heroArt">
+        <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+        <div class="mount m1"></div><div class="mount m2"></div><div class="water"></div>
+      </div>
+      <div class="hero-shade"></div>
+      <button class="camera" type="button" onclick="document.getElementById('headerPhoto').click()">📷</button>
+      <input id="headerPhoto" type="file" accept="image/*" hidden onchange="changeHeaderPhoto(event)">
+      <div class="hero-content">
+        <div class="eyebrow" id="heroEyebrow">MY NEXT JOURNEY</div>
+        <h1 id="heroTitle">나의 여행</h1>
+        <div class="hero-sub" id="heroSub"></div>
+        <div class="countdown" id="countdown"><span>✈️</span><span id="countdownText">여행을 준비해요</span></div>
+      </div>
+    </header>
+
+    <div class="page-tabs">
+      <button type="button" data-page="overview" onclick="setPage('overview')">🗺️ 오버뷰</button>
+      <button type="button" data-page="schedule" class="active" onclick="setPage('schedule')">📋 일정</button>
+    </div>
+
+    <section id="schedulePage" class="page active">
+      <section class="content-section" id="flightSection">
+        <div class="section-heading"><div><i></i>교통편</div><button class="text-button" type="button" onclick="newTransport()">＋ 추가</button></div>
+        <div id="flightList"></div>
+      </section>
+
+      <section class="content-section" id="documentSection">
+        <div class="section-heading"><div><i></i>예약 서류</div><span id="documentCount" class="section-count"></span></div>
+        <div id="documentList" class="document-list"></div>
+      </section>
+
+      <div class="day-strip" id="dayStrip"></div>
+      <div id="dayContent"></div>
+    </section>
+
+    <section id="overviewPage" class="page">
+      <div class="day-strip map-days" id="mapDayStrip"></div>
+      <div class="map-card">
+        <div class="map-heading">
+          <div><span class="map-kicker">오늘의 동선</span><strong id="mapDayTitle"></strong></div>
+          <span id="mapStatus" class="map-status">지도를 준비 중</span>
+        </div>
+        <div id="routeMap" class="route-map">
+          <div class="map-placeholder"><span>🗺️</span><b>여행 동선을 불러오는 중</b><small>지도는 인터넷 연결이 필요해요</small></div>
+        </div>
+        <div id="routeSummary" class="route-summary"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note">모든 여행 정보는 이 기기에만 저장됩니다.<br>지도와 장소 검색은 인터넷 연결이 필요해요.</footer>
+  </main>
+
+  <div class="bottom-bar">
+    <button class="add-schedule" type="button" onclick="openItemEditor()">＋ 일정 추가</button>
+    <button class="settings-button" type="button" onclick="openSettings()" aria-label="설정">⚙</button>
+  </div>
+
+  <div class="backdrop" id="backdrop" onclick="closeSheet()"></div>
+
+  <section class="sheet" id="itemSheet" aria-modal="true">
+    <div class="sheet-grip"></div>
+    <h2 id="itemSheetTitle">일정 추가</h2>
+    <label class="field-label">일정 분류</label>
+    <div class="category-picker" id="categoryPicker"></div>
+    <div class="field-row item-editor-time-row">
+      <label class="field compact"><span>시작 시간</span><input id="itemTime" type="time"></label>
+      <label class="field compact"><span>종료 시간</span><input id="itemEndTime" type="time"></label>
+    </div>
+    <label class="field item-editor-date-field"><span>날짜</span><select id="itemDay"></select></label>
+    <label class="field"><span>일정 이름 *</span><input id="itemName" type="text" placeholder="예: 바다 산책, 맛집 예약"></label>
+    <div class="budget-detail-box">
+      <div class="budget-detail-title">일정 예산 <small>필요한 만큼 항목을 추가해 분류, 이름, 금액을 각각 입력하세요.</small></div>
+      <div id="itemBudgetList" class="budget-items-list"></div>
+      <button class="outline-button budget-add-button" type="button" onclick="addItemBudgetEntryV18()">＋ 예산 항목 추가</button>
+      <div id="itemBudgetTotal" class="budget-editor-total">현재 합계 0원</div>
+      <input id="itemBudgetCategory" type="hidden"><input id="itemBudgetName" type="hidden"><input id="itemBudget" type="hidden">
+    </div>
+    <input id="itemPlace" type="hidden"><input id="itemMapUrl" type="hidden">
+    <div class="location-detail-box-v116">
+      <div class="location-detail-title-v116">위치와 길찾기 <small>링크 대신 정확한 주소를 사용합니다.</small></div>
+      <label class="field"><span>장소 이름 <em>선택</em></span><input id="itemPlaceName" type="text" placeholder="예: 국립중앙과학관"></label>
+      <label class="field"><span>정확한 주소</span><input id="itemAddress" type="text" placeholder="예: 대한민국 대전광역시 유성구 대덕대로 481" oninput="resetLocationVerificationV116()"><small>도시·국가까지 포함한 도로명 주소를 입력하면 더 정확해요.</small></label>
+      <button id="verifyAddressButtonV116" class="outline-button verify-address-button-v116" type="button" onclick="verifyItemAddressV116()">📍 주소 확인 · 위치 다시 찾기</button>
+      <div id="locationCheckV116" class="location-check-v116" aria-live="polite"></div>
+      <div id="locationPickerV116" class="location-picker-v116"></div>
+    </div>
+    <label class="field"><span>이동 방법 <em>선택</em></span><input id="itemMove" type="text" placeholder="예: 🚶 도보 15분"></label>
+    <div class="quick-picks" id="movePicker"></div>
+    <div class="field file-field">
+      <span>예약 서류 / 사진 <em>선택</em></span>
+      <div id="attachmentList" class="attachment-edit-list"></div>
+      <button class="outline-button" type="button" onclick="document.getElementById('itemFile').click()">＋ PDF·사진 첨부</button>
+      <input id="itemFile" type="file" accept="application/pdf,image/*" hidden onchange="attachFile(event)">
+      <small>첨부한 뒤 알아보기 쉬운 서류 이름을 입력하세요. 파일은 앱 안에 저장됩니다.</small>
+    </div>
+    <label class="field"><span>알람 <em>선택</em></span><div class="alarm-input"><input id="itemAlarm" type="time"><button type="button" onclick="copyScheduleTime()">일정 시간</button><button type="button" onclick="document.getElementById('itemAlarm').value=''">지우기</button></div><small>앱이 닫혀 있어도 안드로이드 알림이 울려요.</small></label>
+    <label class="field"><span>메모 <em>선택</em></span><textarea id="itemMemo" rows="3" placeholder="예약 정보, 비용, 준비물, 팁"></textarea></label>
+    <div class="sheet-actions"><button id="deleteItemButton" class="danger-button" type="button" onclick="deleteItem()">삭제</button><button class="save-button" type="button" onclick="saveItem()">저장</button><button class="cancel-button" type="button" onclick="closeSheet()">취소</button></div>
+  </section>
+
+  <section class="sheet" id="flightSheet" aria-modal="true">
+    <div class="sheet-grip"></div><h2 id="flightSheetTitle">교통편 추가</h2>
+    <label class="field"><span>교통 수단</span><div class="transport-picker" id="transportModePicker"><button type="button" data-mode="air">✈️ 항공</button><button type="button" data-mode="train">🚆 기차</button><button type="button" data-mode="ship">⛴️ 선박</button></div></label>
+    <div class="field-row"><label class="field"><span>구분</span><input id="flightTag" placeholder="가는편 / 오는편"></label><label class="field"><span>편명·열차·선박명</span><input id="flightNumber" placeholder="KE123 / KTX 014"></label></div>
+    <div class="field-row"><label class="field"><span>출발지</span><input id="flightFromCode" placeholder="ICN / 서울역 / 부산항"></label><label class="field"><span>도착지</span><input id="flightToCode" placeholder="FUK / 대전역 / 오사카항"></label></div>
+    <div class="field-row"><label class="field"><span>출발 지역</span><input id="flightFromCity" placeholder="인천"></label><label class="field"><span>도착 지역</span><input id="flightToCity" placeholder="후쿠오카"></label></div>
+    <div class="field-row"><label class="field"><span>출발 일시</span><input id="flightDeparture" placeholder="4/2 09:10"></label><label class="field"><span>도착 일시</span><input id="flightArrival" placeholder="4/2 11:35"></label></div>
+    <label class="field"><span>예산(원) <em>선택</em></span><input id="flightBudget" type="number" inputmode="numeric" min="0" step="100" placeholder="0"></label>
+    <label class="field"><span>메모</span><input id="flightMemo" placeholder="터미널, 승강장, 좌석, 수하물"></label>
+    <div class="sheet-actions"><button id="deleteFlightButton" class="danger-button" type="button" onclick="deleteTransport()">삭제</button><button class="save-button" type="button" onclick="saveTransport()">저장</button><button class="cancel-button" type="button" onclick="closeSheet()">취소</button></div>
+  </section>
+
+  <section class="sheet" id="tripListSheet" aria-modal="true">
+    <div class="sheet-grip"></div><h2>내 여행</h2><div id="tripList" class="trip-list"></div>
+    <div class="sheet-actions"><button class="save-button" type="button" onclick="closeSheet();openTripEditor()">＋ 새 여행</button><button class="cancel-button" type="button" onclick="closeSheet()">닫기</button></div>
+  </section>
+
+  <section class="sheet" id="tripSheet" aria-modal="true">
+    <div class="sheet-grip"></div><h2 id="tripSheetTitle">새 여행 만들기</h2>
+    <label class="field"><span>여행 제목 *</span><input id="tripTitle" placeholder="예: 오사카 봄 여행"></label>
+    <div class="field-row"><label class="field"><span>시작일 *</span><input id="tripStart" type="date"></label><label class="field"><span>종료일 *</span><input id="tripEnd" type="date"></label></div>
+    <label class="field"><span>목적 <em>선택</em></span><input id="tripNote" placeholder="예: 학회 참석 및 유관 기관 방문"></label>
+    <label class="field"><span>도시 / 지역 <em>선택</em></span><input id="tripCities" placeholder="예: 오사카, 오사카, 교토"><small>날짜 순서대로 쉼표로 구분하세요. 하나만 입력하면 전체 날짜에 표시됩니다.</small></label>
+    <div class="sheet-actions"><button id="deleteTripButton" class="danger-button" type="button" onclick="deleteTrip()">삭제</button><button class="save-button" type="button" onclick="saveTrip()">저장</button><button class="cancel-button" type="button" onclick="closeSheet()">취소</button></div>
+  </section>
+
+  <section class="sheet" id="settingsSheet" aria-modal="true">
+    <div class="sheet-grip"></div><h2>설정 · 백업</h2>
+    <div class="setting-block"><div><b>헤더 사진</b><small>여행 사진으로 첫 화면을 꾸며보세요.</small></div><div class="setting-actions"><button type="button" onclick="closeSheet();document.getElementById('headerPhoto').click()">📷 사진 변경</button><button type="button" onclick="resetHeaderPhoto()">기본 그림</button></div></div>
+    <div class="setting-block"><div><b>알림 설정</b><small>일정 알람이 보이지 않으면 시스템 설정을 확인하세요.</small></div><div class="setting-actions"><button type="button" onclick="openNotificationSettings()">🔔 알림 설정 열기</button></div></div>
+    <div class="setting-block business-export-block"><div><b>출장 계획서 PDF</b><small>현재 출장 일정과 예산을 정식 공문 형식으로 만듭니다.</small></div><div class="setting-actions"><button type="button" onclick="openBusinessTripExport()">📄 출장 계획서 만들기</button></div></div>
+    <div class="setting-block"><div><b>데이터 백업</b><small>모든 여행을 JSON 파일로 내보내거나 복원합니다.</small></div><div class="setting-actions"><button type="button" onclick="exportBackup()">📤 내보내기</button><button type="button" onclick="importBackup()">📥 불러오기</button></div></div>
+    <div class="setting-block danger-zone"><div><b>현재 여행 비우기</b><small>일정, 교통편, 첨부 파일을 모두 삭제합니다.</small></div><div class="setting-actions"><button type="button" onclick="clearCurrentTrip()">비우기</button></div></div>
+    <div class="sheet-actions"><button class="save-button" type="button" onclick="closeSheet()">완료</button></div>
+  </section>
+
+  <section class="sheet" id="businessTripSheet" aria-modal="true">
+    <div class="sheet-grip"></div><h2>출장 계획서 내보내기</h2>
+    <div class="export-summary" id="businessTripSummary"></div>
+    <label class="field template-select-field"><span>내보낼 양식</span><select id="businessTripTemplate"><option value="formal">공문형</option><option value="playful">장난형</option></select><small>공문형은 함초롬바탕 흑백 양식, 장난형은 파란색 굵은 양식입니다.</small></label>
+    <label class="field"><span>출장자 이름 *</span><input id="travelerName" type="text" autocomplete="name" placeholder="예: 홍길동"></label>
+    <div class="field-row"><label class="field"><span>소속 <em>선택</em></span><input id="travelerDepartment" type="text" placeholder="예: 연구개발부"></label><label class="field"><span>직위 <em>선택</em></span><input id="travelerPosition" type="text" placeholder="예: 책임연구원"></label></div>
+    <label class="field"><span>연락처 <em>선택</em></span><input id="travelerContact" type="tel" autocomplete="tel" placeholder="예: 010-0000-0000"></label>
+    <p class="export-sheet-note">문서번호와 작성일자는 자동 생성되며, 완성된 PDF는 다운로드/Yeojeongpyo 폴더에 바로 저장됩니다.</p>
+    <div class="sheet-actions"><button class="save-button" type="button" onclick="createBusinessTripPdf()">PDF 만들기</button><button class="cancel-button" type="button" onclick="closeSheet()">취소</button></div>
+  </section>
+
+  <section class="sheet guide-sheet" id="guideSheet" aria-modal="true">
+    <div class="sheet-grip"></div><div class="guide-hero"><span class="brand-mark large">여</span><h2>여정표</h2><p>여행 일정 · 지도 · 서류를 한곳에</p></div>
+    <div class="guide-grid"><div><span>📋</span><b>날짜별 일정</b><p>시간과 장소, 메모를 깔끔하게 정리해요.</p></div><div><span>🗺️</span><b>지도 오버뷰</b><p>하루의 이동 동선을 지도에서 한눈에 봐요.</p></div><div><span>🧭</span><b>길찾기</b><p>구글 지도 앱으로 바로 연결해요.</p></div><div><span>🔔</span><b>기기 알람</b><p>앱을 닫아도 일정 알림을 받아요.</p></div><div><span>📎</span><b>예약 서류</b><p>PDF와 사진을 일정에 함께 보관해요.</p></div><div><span>✈️</span><b>여러 여행</b><p>여행을 만들고 빠르게 전환해요.</p></div></div>
+    <div class="privacy-note">🔒 입력한 내용은 서버로 보내지 않고 이 기기에만 저장해요. 기기를 바꾸기 전에는 설정에서 백업 파일을 만들어 주세요.</div>
+    <div class="sheet-actions"><button class="save-button" type="button" onclick="closeSheet()">시작하기</button></div>
+  </section>
+
+  <section class="sheet attachment-sheet" id="attachmentSheet" aria-modal="true">
+    <div class="sheet-grip"></div><h2 id="attachmentTitle">첨부 파일</h2><div id="attachmentPreview"></div>
+    <div class="sheet-actions"><button id="attachmentOpenButton" class="save-button" type="button">다른 앱으로 열기</button><button class="cancel-button" type="button" onclick="closeSheet()">닫기</button></div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+  <script src="patch-v1.1-v1.6.js?v=1.17"></script>
+  <script src="patch-v1.3.js"></script>
+  <script src="patch-v1.4.js"></script>
+  <script src="patch-v1.5-release.js"></script>
+  <script src="patch-v1.6.js"></script>
+  <script src="patch-v1.7.js"></script>
+  <script src="patch-v1.7-direct.js"></script>
+  <script src="patch-v1.8.js?v=1.17"></script>
+  <script src="patch-v1.9.js"></script>
+  <script src="patch-v1.10.js"></script>
+  <script src="patch-v1.11.js"></script>
+  <script src="patch-v1.12.js"></script>
+  <script src="patch-v1.13.js"></script>
+  <script src="patch-v1.15.js"></script>
+  <script src="patch-v1.16.js?v=1.17"></script>
+</body>
+</html>

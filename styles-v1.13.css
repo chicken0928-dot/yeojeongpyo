@@ -1,0 +1,130 @@
+.budget-detail-box {
+  margin: 4px 0 18px;
+  padding: 18px 14px 14px;
+  border: 1px solid #efd2a3;
+  border-radius: 17px;
+  background: #fff9ef;
+  box-shadow: 0 7px 20px rgba(89, 63, 24, .07);
+}
+
+.budget-detail-title {
+  margin-bottom: 14px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.budget-detail-title small {
+  margin-top: 5px;
+  line-height: 1.45;
+}
+
+.budget-entry-v113 {
+  padding: 13px;
+  border: 1px solid #e5e9ed;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(20, 48, 69, .06);
+}
+
+.budget-entry-v113 .budget-entry-head {
+  margin-bottom: 9px;
+  color: var(--navy);
+}
+
+.budget-entry-preview-v113 {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border: 1px solid #edf0f2;
+  border-radius: 11px;
+  background: #fbfcfd;
+}
+
+.budget-preview-category-v113 {
+  max-width: 88px;
+  overflow: hidden;
+  padding: 5px 8px;
+  border-radius: 99px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 10.5px;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.budget-preview-name-v113 {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.budget-preview-amount-v113 {
+  color: var(--coral);
+  font-size: 12px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.budget-entry-fields-v113 {
+  display: grid;
+  grid-template-columns: .9fr 1.25fr;
+  gap: 10px;
+}
+
+.budget-entry-fields-v113 .field {
+  min-width: 0;
+  margin: 0;
+}
+
+.budget-entry-fields-v113 .budget-amount-field-v113 {
+  grid-column: 1 / -1;
+}
+
+.budget-entry-fields-v113 input,
+.budget-entry-fields-v113 select {
+  min-height: 46px;
+  padding: 0 12px;
+  border-color: #dbe3e8;
+  background: #fff;
+}
+
+.budget-add-button {
+  min-height: 47px;
+  border-color: #bfd0dd;
+  background: #fff;
+  color: var(--blue);
+}
+
+.budget-editor-total {
+  margin: 2px 2px 0;
+  padding-top: 3px;
+  color: var(--coral);
+  font-size: 12.5px;
+  font-weight: 900;
+}
+
+@media (max-width: 350px) {
+  .budget-entry-preview-v113 {
+    grid-template-columns: auto 1fr;
+  }
+  .budget-preview-amount-v113 {
+    grid-column: 2;
+  }
+  .budget-entry-fields-v113 {
+    grid-template-columns: 1fr;
+  }
+  .budget-entry-fields-v113 .budget-amount-field-v113 {
+    grid-column: auto;
+  }
+}

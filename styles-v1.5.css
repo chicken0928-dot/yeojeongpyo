@@ -1,0 +1,82 @@
+@font-face {
+  font-family: "HCR Batang";
+  src: url("hcr-batang.ttf") format("truetype");
+  font-display: swap;
+}
+
+.item-editor-time-row .field,
+.item-editor-name-row .field {
+  min-width: 0;
+}
+
+.item-editor-date-field {
+  margin-top: 12px;
+}
+
+.budget-field {
+  flex: .72;
+}
+
+#itemBudget {
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-badge {
+  background: #fff4df;
+  color: #8d6512;
+  border-color: rgba(205, 151, 43, .22);
+  font-variant-numeric: tabular-nums;
+}
+
+.business-export-block {
+  background: linear-gradient(145deg, #fbf8f0, #f4efe2);
+  border-color: rgba(112, 87, 43, .18);
+}
+
+.business-export-block .btn {
+  margin-top: 14px;
+}
+
+.export-summary {
+  margin: 0 0 18px;
+  padding: 15px 16px;
+  border: 1px solid rgba(112, 87, 43, .14);
+  border-radius: 15px;
+  background: #fbf8f0;
+  color: #4e4435;
+  line-height: 1.55;
+}
+
+.export-summary strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #282118;
+}
+
+.export-sheet-note {
+  margin: 13px 2px 2px;
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.55;
+}
+
+#businessTripSheet .sheet-panel {
+  max-height: min(90vh, 820px);
+  overflow-y: auto;
+}
+
+#businessTripSheet .field-row {
+  align-items: flex-start;
+}
+
+@media (max-width: 390px) {
+  .item-editor-name-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(112px, .65fr);
+  }
+
+  #businessTripSheet .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
